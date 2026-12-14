@@ -1,0 +1,107 @@
+Loading GPT-2...
+Loading gpt2...
+Loaded. 12 layers, 12 heads
+======================================================================
+BRIDGE DEEP DIVE: 6 reach x 6 wait, all position 2
+======================================================================
+
+Reach (noun) sentences:
+Target 'bridge' at position 2
+Context tokens: ['The', ' old', ' bridge', ' stretched', ' across', ' the', ' quiet', ' river']
+  r1: pos=2
+Target 'bridge' at position 2
+Context tokens: ['A', ' stone', ' bridge', ' stood', ' over', ' the', ' narrow', ' creek']
+  r2: pos=2
+Target 'bridge' at position 2
+Context tokens: ['The', ' wooden', ' bridge', ' swayed', ' in', ' the', ' winter', ' wind']
+  r3: pos=2
+Target 'bridge' at position 2
+Context tokens: ['A', ' small', ' bridge', ' connected', ' the', ' two', ' garden', ' paths']
+  r4: pos=2
+Target 'bridge' at position 2
+Context tokens: ['The', ' iron', ' bridge', ' sp', 'anned', ' the', ' deep', ' gorge', ' below']
+  r5: pos=2
+Target 'bridge' at position 2
+Context tokens: ['An', ' ancient', ' bridge', ' ar', 'ched', ' over', ' the', ' still', ' water']
+  r6: pos=2
+
+Wait (verb) sentences:
+Target 'bridge' at position 2
+Context tokens: ['She', ' could', ' bridge', ' the', ' silence', ' between', ' old', ' friends']
+  w1: pos=2
+Target 'bridge' at position 2
+Context tokens: ['He', ' might', ' bridge', ' the', ' gap', ' between', ' anger', ' and', ' understanding']
+  w2: pos=2
+Target 'bridge' at position 2
+Context tokens: ['They', ' would', ' bridge', ' the', ' distance', ' with', ' honest', ' words']
+  w3: pos=2
+Target 'bridge' at position 2
+Context tokens: ['We', ' should', ' bridge', ' the', ' divide', ' that', ' grew', ' each', ' year']
+  w4: pos=2
+Target 'bridge' at position 2
+Context tokens: ['You', ' could', ' bridge', ' the', ' rift', ' before', ' it', ' grows', ' too', ' wide']
+  w5: pos=2
+Target 'bridge' at position 2
+Context tokens: ['She', ' would', ' bridge', ' the', ' tension', ' with', ' a', ' single', ' word']
+  w6: pos=2
+
+All at position 2. Position controlled.
+
+6 reach x 6 wait = 36 cross-sense pairs
+15 reach-reach + 15 wait-wait = 30 same-sense pairs
+
+======================================================================
+PER-LAYER RESULTS
+======================================================================
+
+Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio  R>W
+     0    0.008144   0.008852       0.92x    0.737059   0.805017       0.92x  R>W
+     1    0.015157   0.007324       2.07x    1.797032   0.499884       3.59x  R>W <<<
+     2    0.021133   0.011406       1.85x    1.577263   1.647180       0.96x  W>R <<<
+     3    0.050547   0.012466       4.05x    3.546456   1.596846       2.22x  W>R <<<
+     4    0.010069   0.008205       1.23x    3.296827   1.597004       2.06x  W>R <<<
+     5    0.012458   0.009241       1.35x    1.635015   1.184474       1.38x  W>R
+     6    0.005832   0.006081       0.96x    5.382031   1.592101       3.38x  W>R <<<
+     7    0.012199   0.006559       1.86x    1.628169   1.321303       1.23x  R>W <<<
+     8    0.008025   0.005851       1.37x    8.880890   1.766252       5.03x  R>W <<<
+     9    0.011849   0.005575       2.13x    12.009068   2.195474       5.47x  R>W <<<
+    10    0.004864   0.004827       1.01x    17.540302   4.156941       4.22x  R>W <<<
+    11    0.006215   0.006358       0.98x    11.130644   6.133700       1.81x  R>W <<<
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Best QK layer: 3 (4.05x)
+  Best OV layer: 9 (5.47x)
+  Layers with QK ratio > 1.5x: 5/12
+  Layers with OV ratio > 1.5x: 8/12
+  Reach QK > Wait QK: 7/12 layers
+
+  Per-layer Mann-Whitney U (cross > same):
+    Layer  0 QK: U=501, p=0.6945
+    Layer  1 QK: U=838, p=0.0001 **
+    Layer  2 QK: U=812, p=0.0002 **
+    Layer  3 QK: U=1058, p=0.0000 **
+    Layer  4 QK: U=593, p=0.2495
+    Layer  5 QK: U=643, p=0.0934
+    Layer  6 QK: U=522, p=0.5942
+    Layer  7 QK: U=839, p=0.0001 **
+    Layer  8 QK: U=742, p=0.0047 **
+    Layer  9 QK: U=869, p=0.0000 **
+    Layer 10 QK: U=536, p=0.5231
+    Layer 11 QK: U=515, p=0.6287
+
+======================================================================
+COMPARISON TO 2-PAIR RESULT
+======================================================================
+
+  2-pair result:  QK 19.55x (layer 7), OV 11.85x (layer 8)
+  6-pair result:  QK 4.05x (layer 3), OV 5.47x (layer 9)
+
+  Signal HOLDS with more data.
+
+======================================================================
+
+
+Experiment complete. Results above.

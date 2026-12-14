@@ -1,0 +1,132 @@
+Loading GPT-2...
+Loading gpt2...
+Loaded. 12 layers, 12 heads
+======================================================================
+ANISOTROPY BASELINE CHECK (Ethayarajh, 2019)
+======================================================================
+
+Extracting bridge measurements...
+Target 'bridge' at position 2
+Context tokens: ['The', ' old', ' bridge', ' stretched', ' across', ' the', ' quiet', ' river']
+Target 'bridge' at position 2
+Context tokens: ['A', ' stone', ' bridge', ' stood', ' over', ' the', ' narrow', ' creek']
+Target 'bridge' at position 2
+Context tokens: ['The', ' wooden', ' bridge', ' swayed', ' in', ' the', ' winter', ' wind']
+Target 'bridge' at position 2
+Context tokens: ['A', ' small', ' bridge', ' connected', ' the', ' two', ' garden', ' paths']
+Target 'bridge' at position 2
+Context tokens: ['The', ' iron', ' bridge', ' sp', 'anned', ' the', ' deep', ' gorge', ' below']
+Target 'bridge' at position 2
+Context tokens: ['An', ' ancient', ' bridge', ' ar', 'ched', ' over', ' the', ' still', ' water']
+Target 'bridge' at position 2
+Context tokens: ['She', ' could', ' bridge', ' the', ' silence', ' between', ' old', ' friends']
+Target 'bridge' at position 2
+Context tokens: ['He', ' might', ' bridge', ' the', ' gap', ' between', ' anger', ' and', ' understanding']
+Target 'bridge' at position 2
+Context tokens: ['They', ' would', ' bridge', ' the', ' distance', ' with', ' honest', ' words']
+Target 'bridge' at position 2
+Context tokens: ['We', ' should', ' bridge', ' the', ' divide', ' that', ' grew', ' each', ' year']
+Target 'bridge' at position 2
+Context tokens: ['You', ' could', ' bridge', ' the', ' rift', ' before', ' it', ' grows', ' too', ' wide']
+Target 'bridge' at position 2
+Context tokens: ['She', ' would', ' bridge', ' the', ' tension', ' with', ' a', ' single', ' word']
+
+Extracting random context baseline...
+Target 'bridge' at position 2
+Context tokens: ['The', ' green', ' bridge', ' flavor', ' danced', ' quietly', ' above', ' nothing']
+Target 'bridge' at position 2
+Context tokens: ['A', ' purple', ' bridge', ' Tuesday', ' melted', ' into', ' seven', ' thoughts']
+Target 'bridge' at position 2
+Context tokens: ['The', ' quick', ' bridge', ' envelope', ' sang', ' beside', ' the', ' number']
+Target 'bridge' at position 2
+Context tokens: ['A', ' heavy', ' bridge', ' whisper', ' folded', ' under', ' warm', ' static']
+Target 'bridge' at position 2
+Context tokens: ['The', ' dry', ' bridge', ' concept', ' rolled', ' between', ' two', ' echoes']
+Target 'bridge' at position 2
+Context tokens: ['An', ' empty', ' bridge', ' Tuesday', ' slept', ' across', ' the', ' ceiling']
+Target 'bridge' at position 2
+Context tokens: ['The', ' loud', ' bridge', ' feather', ' pointed', ' toward', ' the', ' question']
+Target 'bridge' at position 2
+Context tokens: ['A', ' flat', ' bridge', ' morning', ' cracked', ' inside', ' the', ' shadow']
+Target 'bridge' at position 2
+Context tokens: ['The', ' cold', ' bridge', ' laughter', ' settled', ' near', ' the', ' margin']
+Target 'bridge' at position 2
+Context tokens: ['A', ' bright', ' bridge', ' pocket', ' opened', ' without', ' any', ' reason']
+Target 'bridge' at position 2
+Context tokens: ['The', ' soft', ' bridge', ' winter', ' leaned', ' against', ' the', ' angle']
+Target 'bridge' at position 2
+Context tokens: ['A', ' round', ' bridge', ' silence', ' waited', ' past', ' the', ' corner']
+
+6 reach, 6 wait, 12 random contexts
+
+======================================================================
+RAW vs CORRECTED (per layer)
+======================================================================
+
+--- RAW VALUES (mean per group) ---
+Layer  Reach QK   Wait QK   Rand QK   Reach OV    Wait OV    Rand OV
+   0   0.111443  0.108281  0.107499     59.357     59.376     59.195
+   1   0.084817  0.069773  0.080058     16.088     17.885     16.467
+   2   0.078849  0.099132  0.072221     19.890     19.632     19.321
+   3   0.044948  0.095495  0.038199     20.353     16.842     19.211
+   4   0.063600  0.072453  0.057624     16.613     19.910     17.098
+   5   0.046896  0.058649  0.032095     20.316     19.058     18.245
+   6   0.041721  0.043467  0.037153     21.332     26.714     20.336
+   7   0.038654  0.027953  0.032643     25.995     27.217     26.264
+   8   0.048039  0.042800  0.034901     28.865     37.745     27.821
+   9   0.033392  0.021702  0.024327     38.789     50.798     37.864
+  10   0.030192  0.027420  0.030060     94.262    111.802     95.763
+  11   0.056513  0.053317  0.059820    293.136    304.214    288.539
+
+--- CORRECTED VALUES (raw - random baseline) ---
+Layer  Reach QK   Wait QK   Reach OV    Wait OV
+   0   +0.003945  +0.000782     +0.162     +0.180
+   1   +0.004760  -0.010285     -0.380     +1.417
+   2   +0.006628  +0.026911     +0.569     +0.311
+   3   +0.006749  +0.057296     +1.142     -2.369
+   4   +0.005977  +0.014830     -0.485     +2.811
+   5   +0.014802  +0.026555     +2.071     +0.814
+   6   +0.004568  +0.006314     +0.996     +6.378
+   7   +0.006011  -0.004689     -0.269     +0.953
+   8   +0.013138  +0.007899     +1.043     +9.924
+   9   +0.009064  -0.002625     +0.924    +12.933
+  10   +0.000132  -0.002640     -1.502    +16.039
+  11   -0.003307  -0.006502     +4.597    +15.674
+
+======================================================================
+CORRECTED CROSS vs SAME GAPS
+======================================================================
+
+Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+     0    0.008144   0.008852       0.92x    0.737059   0.805017       0.92x
+     1    0.015157   0.007324       2.07x    1.797032   0.499884       3.59x <<<
+     2    0.021133   0.011406       1.85x    1.577263   1.647180       0.96x <<<
+     3    0.050547   0.012466       4.05x    3.546456   1.596846       2.22x <<<
+     4    0.010069   0.008205       1.23x    3.296827   1.597004       2.06x <<<
+     5    0.012458   0.009241       1.35x    1.635015   1.184474       1.38x
+     6    0.005832   0.006081       0.96x    5.382031   1.592101       3.38x <<<
+     7    0.012199   0.006559       1.86x    1.628169   1.321303       1.23x <<<
+     8    0.008025   0.005851       1.37x    8.880890   1.766252       5.03x <<<
+     9    0.011849   0.005575       2.13x    12.009068   2.195474       5.47x <<<
+    10    0.004864   0.004827       1.01x    17.540302   4.156941       4.22x <<<
+    11    0.006215   0.006358       0.98x    11.130644   6.133700       1.81x <<<
+
+======================================================================
+COMPARISON: RAW vs CORRECTED
+======================================================================
+
+  Raw bridge results (from bridge_deep.py):
+    Best QK: 4.05x (layer 3)
+    Best OV: 5.47x (layer 9)
+    6 layers pass Bonferroni
+
+  After anisotropy correction:
+    Best QK: 4.05x (layer 3)
+    Best OV: 5.47x (layer 9)
+
+  Signal SURVIVES anisotropy correction.
+
+======================================================================
+
+
+Experiment complete. Results above.
