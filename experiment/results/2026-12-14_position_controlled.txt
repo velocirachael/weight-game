@@ -1,0 +1,194 @@
+Loading GPT-2...
+Loading gpt2...
+Loaded. 12 layers, 12 heads
+======================================================================
+POSITION-CONTROLLED EXPERIMENT
+======================================================================
+
+All sentences for each word have target at same position.
+Tests Lyra's prediction: sense gap only when cues come BEFORE target.
+
+Target 'light' at position 2
+Context tokens: ['The', ' warm', ' light', ' filled', ' the', ' room', ' from', ' above']
+Target 'light' at position 2
+Context tokens: ['A', ' bright', ' light', ' hung', ' over', ' the', ' kitchen', ' table']
+Target 'light' at position 2
+Context tokens: ['She', ' felt', ' light', ' after', ' letting', ' go', ' of', ' everything']
+Target 'light' at position 2
+Context tokens: ['He', ' seemed', ' light', ' once', ' the', ' burden', ' was', ' gone']
+
+  light (position 2, sense cue BEFORE):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.004006   0.007031       0.57x    1.106379   0.535044       2.07x <<<
+        1    0.006453   0.003350       1.93x    0.957925   0.604846       1.58x <<<
+        2    0.008101   0.008530       0.95x    0.873656   1.006641       0.87x
+        3    0.029153   0.008769       3.32x    1.931670   1.289073       1.50x <<<
+        4    0.008868   0.009415       0.94x    2.557570   2.370070       1.08x
+        5    0.003971   0.002033       1.95x    0.724327   0.989459       0.73x <<<
+        6    0.017747   0.003278       5.41x    1.324612   1.523300       0.87x <<<
+        7    0.025119   0.006859       3.66x    3.884262   1.948715       1.99x <<<
+        8    0.018001   0.008539       2.11x    4.779694   1.487743       3.21x <<<
+        9    0.019227   0.002593       7.42x    6.250525   1.792978       3.49x <<<
+       10    0.009367   0.005216       1.80x    6.253845   10.086571       0.62x <<<
+       11    0.026842   0.003860       6.95x    25.716057   17.416405       1.48x <<<
+    Best QK layer: 9 (7.42x)
+    Best OV layer: 9 (3.49x)
+    Reach QK > Wait QK: 9/12 layers
+Target 'sharp' at position 2
+Context tokens: ['The', ' very', ' sharp', ' edge', ' sliced', ' through', ' the', ' paper']
+Target 'sharp' at position 2
+Context tokens: ['A', ' quite', ' sharp', ' blade', ' sat', ' on', ' the', ' counter']
+Target 'sharp' at position 2
+Context tokens: ['There', ' was', ' sharp', ' grief', ' in', ' losing', ' what', ' mattered']
+Target 'sharp' at position 2
+Context tokens: ['A', ' very', ' sharp', ' awareness', ' settled', ' into', ' her', ' mind']
+
+  sharp (position 2, sense cue AFTER):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.002784   0.004605       0.60x    0.918074   1.045282       0.88x
+        1    0.008452   0.007422       1.14x    0.423783   0.579644       0.73x
+        2    0.006034   0.007592       0.79x    1.897149   3.498310       0.54x
+        3    0.014788   0.016057       0.92x    1.548047   0.893901       1.73x <<<
+        4    0.001277   0.001280       1.00x    0.700561   0.860856       0.81x
+        5    0.001260   0.002283       0.55x    0.448810   0.791671       0.57x
+        6    0.004878   0.006727       0.73x    0.865558   0.261060       3.32x <<<
+        7    0.004191   0.004592       0.91x    1.846407   2.476276       0.75x
+        8    0.003659   0.004446       0.82x    3.620569   4.021759       0.90x
+        9    0.005185   0.002615       1.98x    3.292620   4.865410       0.68x <<<
+       10    0.004450   0.002725       1.63x    6.903271   12.520287       0.55x <<<
+       11    0.005721   0.006172       0.93x    9.326370   10.886703       0.86x
+    Best QK layer: 9 (1.98x)
+    Best OV layer: 6 (3.32x)
+    Reach QK > Wait QK: 11/12 layers
+Target 'root' at position 1
+Context tokens: ['The', ' root', ' of', ' the', ' oak', ' split', ' the', ' sidewalk']
+Target 'root' at position 1
+Context tokens: ['A', ' root', ' from', ' the', ' el', 'm', ' pushed', ' through', ' soil']
+Target 'root' at position 1
+Context tokens: ['The', ' root', ' of', ' the', ' trouble', ' was', ' years', ' old']
+Target 'root' at position 1
+Context tokens: ['The', ' root', ' of', ' her', ' doubt', ' ran', ' very', ' deep']
+
+  root (position 1, sense cue AFTER):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.002454   0.003168       0.77x    0.035990   0.035990       1.00x
+        1    0.007251   0.001383       5.24x    0.556602   0.556602       1.00x <<<
+        2    0.009951   0.011600       0.86x    0.221144   0.221144       1.00x
+        3    0.021328   0.030430       0.70x    1.331728   1.331728       1.00x
+        4    0.021452   0.013606       1.58x    2.031929   2.031929       1.00x <<<
+        5    0.008734   0.006890       1.27x    0.278320   0.278320       1.00x
+        6    0.003797   0.005542       0.69x    1.015545   1.015545       1.00x
+        7    0.006443   0.007586       0.85x    1.086528   1.086528       1.00x
+        8    0.002610   0.001261       2.07x    0.210010   0.210010       1.00x <<<
+        9    0.004266   0.004353       0.98x    3.177700   3.177700       1.00x
+       10    0.004885   0.004896       1.00x    0.340260   0.340260       1.00x
+       11    0.002770   0.001883       1.47x    10.566605   10.566605       1.00x
+    Best QK layer: 1 (5.24x)
+    Best OV layer: 0 (1.00x)
+    Reach QK > Wait QK: 6/12 layers
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' in', ' the', ' river', ' was', ' strong', ' today']
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' of', ' the', ' stream', ' moved', ' the', ' leaves']
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' state', ' of', ' things', ' felt', ' uncertain']
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' plan', ' was', ' not', ' going', ' to', ' last']
+
+  current (position 1, sense cue AFTER):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.007962   0.010417       0.76x    0.000000   0.000000        infx <<<
+        1    0.002604   0.004118       0.63x    0.000000   0.000000        infx <<<
+        2    0.008781   0.009128       0.96x    0.000000   0.000000        infx <<<
+        3    0.025299   0.013515       1.87x    0.000000   0.000000        infx <<<
+        4    0.009220   0.011816       0.78x    0.000000   0.000000        infx <<<
+        5    0.006648   0.001831       3.63x    0.000000   0.000000        infx <<<
+        6    0.015468   0.011932       1.30x    0.000000   0.000000        infx <<<
+        7    0.009044   0.010211       0.89x    0.000000   0.000000        infx <<<
+        8    0.004229   0.005959       0.71x    0.000000   0.000000        infx <<<
+        9    0.006271   0.007393       0.85x    0.000000   0.000000        infx <<<
+       10    0.003901   0.004321       0.90x    0.000000   0.000000        infx <<<
+       11    0.009849   0.010866       0.91x    0.000000   0.000000        infx <<<
+    Best QK layer: 5 (3.63x)
+    Best OV layer: 0 (infx)
+    Reach QK > Wait QK: 5/12 layers
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' the', ' stone', ' made', ' it', ' hard', ' to', ' move']
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' the', ' crate', ' surprised', ' everyone']
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' the', ' choice', ' sat', ' with', ' her', ' all', ' week']
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' silence', ' filled', ' the', ' entire', ' room']
+
+  weight (position 1, sense cue AFTER):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.014496   0.022994       0.63x    0.000000   0.000000        infx <<<
+        1    0.006033   0.009154       0.66x    0.000000   0.000000        infx <<<
+        2    0.015648   0.018920       0.83x    0.000000   0.000000        infx <<<
+        3    0.021718   0.015608       1.39x    0.000000   0.000000        infx <<<
+        4    0.012222   0.015655       0.78x    0.000000   0.000000        infx <<<
+        5    0.007205   0.009234       0.78x    0.000000   0.000000        infx <<<
+        6    0.003020   0.003605       0.84x    0.000000   0.000000        infx <<<
+        7    0.001487   0.002158       0.69x    0.000000   0.000000        infx <<<
+        8    0.007983   0.006459       1.24x    0.000000   0.000000        infx <<<
+        9    0.005083   0.006723       0.76x    0.000000   0.000000        infx <<<
+       10    0.003945   0.004293       0.92x    0.000000   0.000000        infx <<<
+       11    0.008110   0.009481       0.86x    0.000000   0.000000        infx <<<
+    Best QK layer: 3 (1.39x)
+    Best OV layer: 0 (infx)
+    Reach QK > Wait QK: 11/12 layers
+Target 'bridge' at position 2
+Context tokens: ['The', ' old', ' bridge', ' stretched', ' across', ' the', ' quiet', ' river']
+Target 'bridge' at position 2
+Context tokens: ['A', ' stone', ' bridge', ' stood', ' over', ' the', ' narrow', ' creek']
+Target 'bridge' at position 2
+Context tokens: ['She', ' could', ' bridge', ' the', ' silence', ' between', ' old', ' friends']
+Target 'bridge' at position 2
+Context tokens: ['He', ' might', ' bridge', ' the', ' gap', ' between', ' anger', ' and', ' understanding']
+
+  bridge (position 2, sense cue BEFORE):
+    Layer    QK cross    QK same   QK ratio    OV cross    OV same   OV ratio
+        0    0.001574   0.002642       0.60x    0.494236   0.386272       1.28x
+        1    0.014167   0.005228       2.71x    2.383899   0.300464       7.93x <<<
+        2    0.027931   0.004604       6.07x    1.074256   1.100120       0.98x <<<
+        3    0.053646   0.007995       6.71x    3.608669   1.273418       2.83x <<<
+        4    0.003646   0.006162       0.59x    5.009518   0.710775       7.05x <<<
+        5    0.007874   0.007767       1.01x    1.670294   1.781157       0.94x
+        6    0.005994   0.009630       0.62x    6.152868   1.259912       4.88x <<<
+        7    0.013691   0.000700      19.55x    1.210721   1.396332       0.87x <<<
+        8    0.010127   0.002887       3.51x    10.277297   0.867530      11.85x <<<
+        9    0.014939   0.005108       2.92x    12.060619   3.938797       3.06x <<<
+       10    0.004149   0.004743       0.87x    17.695053   3.525177       5.02x <<<
+       11    0.001701   0.001805       0.94x    8.314575   8.792007       0.95x
+    Best QK layer: 7 (19.55x)
+    Best OV layer: 8 (11.85x)
+    Reach QK > Wait QK: 8/12 layers
+
+======================================================================
+LYRA'S WORD-ORDER PREDICTION
+======================================================================
+
+Prediction: sense gap only when disambiguating words come BEFORE target.
+Before-cue words should show gaps. After-cue words should not.
+
+  BEFORE-CUE words (expect sense gap):
+    light: best QK 7.42x (layer 9), best OV 3.49x (layer 9), reach>wait 9/12
+    bridge: best QK 19.55x (layer 7), best OV 11.85x (layer 8), reach>wait 8/12
+
+  AFTER-CUE words (expect NO sense gap):
+    sharp: best QK 1.98x (layer 9), best OV 3.32x (layer 6), reach>wait 11/12
+    root: best QK 5.24x (layer 1), best OV 1.00x (layer 0), reach>wait 6/12
+    current: best QK 3.63x (layer 5), best OV infx (layer 0), reach>wait 5/12
+    weight: best QK 1.39x (layer 3), best OV infx (layer 0), reach>wait 11/12
+
+  Mean best QK ratio - before: 13.48x, after: 3.06x
+  Mean best OV ratio - before: 7.67x, after: infx
+
+  >>> Before-cue QK gaps are larger. SUPPORTS Lyra's prediction.
+
+======================================================================
+
+
+Experiment complete. Results above.
+Save with: git add . && git commit -m 'Results: position controlled' && git push
