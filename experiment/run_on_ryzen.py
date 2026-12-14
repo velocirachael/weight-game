@@ -40,50 +40,50 @@ MONOSEMOUS = {
         "s2": "Scientists tracked the asteroid for three weeks",
         "s3": "The asteroid was smaller than they expected",
     },
-    "saxophone": {
-        "s1": "She played the saxophone in the jazz band",
-        "s2": "The saxophone solo lasted four minutes",
-        "s3": "He bought a used saxophone from the music store",
+    "laptop": {
+        "s1": "She opened her laptop and started typing",
+        "s2": "The laptop sat on the desk all afternoon",
+        "s3": "He carried his laptop to the meeting room",
     },
     "tsunami": {
         "s1": "The tsunami warning came too late for some villages",
         "s2": "A tsunami can travel across the ocean in hours",
         "s3": "The tsunami destroyed everything within two miles of shore",
     },
-    "igloo": {
-        "s1": "They built an igloo to shelter from the storm",
-        "s2": "The igloo kept them warmer than they expected",
-        "s3": "An igloo takes skill and patience to construct",
+    "helmet": {
+        "s1": "She strapped on her helmet before the ride",
+        "s2": "The helmet had a crack along the left side",
+        "s3": "He forgot his helmet and had to go back",
     },
-    "kumquat": {
-        "s1": "She bit into the kumquat and tasted the sour skin",
-        "s2": "The kumquat tree in the yard produced fruit every spring",
-        "s3": "He had never seen a kumquat before moving south",
+    "pillow": {
+        "s1": "She rested her head on the pillow and closed her eyes",
+        "s2": "The pillow was too flat to be comfortable",
+        "s3": "He tossed the pillow across the room",
     },
-    "xylophone": {
-        "s1": "The child played the xylophone with two small mallets",
-        "s2": "A xylophone produces a bright metallic sound",
-        "s3": "She arranged the xylophone next to the drum kit",
+    "glacier": {
+        "s1": "The glacier moved slowly down the valley",
+        "s2": "They stood at the edge of the glacier and looked down",
+        "s3": "The glacier had been retreating for decades",
     },
-    "caterpillar": {
-        "s1": "The caterpillar crawled along the milkweed leaf",
-        "s2": "A caterpillar eats constantly before forming its chrysalis",
-        "s3": "She found a caterpillar on the parsley in the garden",
+    "lantern": {
+        "s1": "The lantern cast a warm glow across the campsite",
+        "s2": "She hung the lantern from a hook by the door",
+        "s3": "The lantern flickered and then went out",
     },
     "volcano": {
         "s1": "The volcano erupted without warning that morning",
         "s2": "They hiked to the rim of the dormant volcano",
         "s3": "The volcano had been quiet for three hundred years",
     },
-    "thermos": {
-        "s1": "She poured coffee from the thermos into a cup",
-        "s2": "The thermos kept the soup hot until lunch",
-        "s3": "He packed a thermos of tea for the long drive",
+    "parachute": {
+        "s1": "The parachute opened just in time above the field",
+        "s2": "She folded the parachute carefully after landing",
+        "s3": "The parachute drifted slowly toward the ground",
     },
-    "toboggan": {
-        "s1": "The children rode the toboggan down the hill",
-        "s2": "A toboggan slides faster on packed snow",
-        "s3": "She steered the toboggan between the trees",
+    "telescope": {
+        "s1": "She pointed the telescope toward the horizon",
+        "s2": "The telescope revealed stars too faint to see",
+        "s3": "He adjusted the telescope until the image was clear",
     },
 }
 
