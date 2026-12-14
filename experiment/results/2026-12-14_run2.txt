@@ -1,0 +1,304 @@
+======================================================================
+RESEARCH STACK VERIFICATION - Ryzen 7 7700X3D
+======================================================================
+
+  Python: 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+  PyTorch: 2.15.0+cpu
+  Transformers: 5.27.1
+  SciPy: 1.18.1
+  CUDA available: False
+  Device: cpu
+
+  Stack verified. Ready to run probes.
+======================================================================
+
+
+Loading GPT-2...
+Loading gpt2...
+Loaded. 12 layers, 12 heads
+
+======================================================================
+MONOSEMOUS NEGATIVE CONTROL (Vera, Dec 10)
+======================================================================
+
+Words with ONE meaning in multiple sentence contexts.
+Expected: gaps near zero. If not, the probe is broken.
+
+Target 'asteroid' at position 1
+Context tokens: ['The', ' asteroid', ' passed', ' between', ' Earth', ' and', ' the', ' Moon']
+Target 'asteroid' at position 3
+Context tokens: ['Scientists', ' tracked', ' the', ' asteroid', ' for', ' three', ' weeks']
+Target 'asteroid' at position 1
+Context tokens: ['The', ' asteroid', ' was', ' smaller', ' than', ' they', ' expected']
+  asteroid:
+    sel values: 0.001508, 0.000840, 0.001494
+    mean pairwise gap: 0.000445
+    max pairwise gap:  0.000668
+Target 'laptop' at position 3
+Context tokens: ['She', ' opened', ' her', ' laptop', ' and', ' started', ' typing']
+Target 'laptop' at position 1
+Context tokens: ['The', ' laptop', ' sat', ' on', ' the', ' desk', ' all', ' afternoon']
+Target 'laptop' at position 3
+Context tokens: ['He', ' carried', ' his', ' laptop', ' to', ' the', ' meeting', ' room']
+  laptop:
+    sel values: 0.000989, 0.001326, 0.000827
+    mean pairwise gap: 0.000333
+    max pairwise gap:  0.000499
+Target 'tsunami' at position 1
+Context tokens: ['The', ' tsunami', ' warning', ' came', ' too', ' late', ' for', ' some', ' villages']
+Target 'tsunami' at position 1
+Context tokens: ['A', ' tsunami', ' can', ' travel', ' across', ' the', ' ocean', ' in', ' hours']
+Target 'tsunami' at position 1
+Context tokens: ['The', ' tsunami', ' destroyed', ' everything', ' within', ' two', ' miles', ' of', ' shore']
+  tsunami:
+    sel values: 0.001242, 0.001334, 0.001257
+    mean pairwise gap: 0.000062
+    max pairwise gap:  0.000092
+Target 'helmet' at position 4
+Context tokens: ['She', ' strapped', ' on', ' her', ' helmet', ' before', ' the', ' ride']
+Target 'helmet' at position 1
+Context tokens: ['The', ' helmet', ' had', ' a', ' crack', ' along', ' the', ' left', ' side']
+Target 'helmet' at position 3
+Context tokens: ['He', ' forgot', ' his', ' helmet', ' and', ' had', ' to', ' go', ' back']
+  helmet:
+    sel values: 0.000643, 0.001335, 0.000861
+    mean pairwise gap: 0.000461
+    max pairwise gap:  0.000692
+Target 'pillow' at position 6
+Context tokens: ['She', ' rested', ' her', ' head', ' on', ' the', ' pillow', ' and', ' closed', ' her', ' eyes']
+Target 'pillow' at position 1
+Context tokens: ['The', ' pillow', ' was', ' too', ' flat', ' to', ' be', ' comfortable']
+Target 'pillow' at position 3
+Context tokens: ['He', ' tossed', ' the', ' pillow', ' across', ' the', ' room']
+  pillow:
+    sel values: 0.000523, 0.001336, 0.000819
+    mean pairwise gap: 0.000542
+    max pairwise gap:  0.000813
+Target 'glacier' at position 1
+Context tokens: ['The', ' glacier', ' moved', ' slowly', ' down', ' the', ' valley']
+Target 'glacier' at position 7
+Context tokens: ['They', ' stood', ' at', ' the', ' edge', ' of', ' the', ' glacier', ' and', ' looked', ' down']
+Target 'glacier' at position 1
+Context tokens: ['The', ' glacier', ' had', ' been', ' retreating', ' for', ' decades']
+  glacier:
+    sel values: 0.001619, 0.000511, 0.001592
+    mean pairwise gap: 0.000739
+    max pairwise gap:  0.001108
+Target 'lantern' at position 1
+Context tokens: ['The', ' lantern', ' cast', ' a', ' warm', ' glow', ' across', ' the', ' camps', 'ite']
+Target 'lantern' at position 3
+Context tokens: ['She', ' hung', ' the', ' lantern', ' from', ' a', ' hook', ' by', ' the', ' door']
+Target 'lantern' at position 1
+Context tokens: ['The', ' lantern', ' f', 'lic', 'kered', ' and', ' then', ' went', ' out']
+  lantern:
+    sel values: 0.001179, 0.000858, 0.001358
+    mean pairwise gap: 0.000333
+    max pairwise gap:  0.000500
+Target 'volcano' at position 1
+Context tokens: ['The', ' volcano', ' erupted', ' without', ' warning', ' that', ' morning']
+Target 'volcano' at position 9
+Context tokens: ['They', ' h', 'iked', ' to', ' the', ' rim', ' of', ' the', ' dormant', ' volcano']
+Target 'volcano' at position 1
+Context tokens: ['The', ' volcano', ' had', ' been', ' quiet', ' for', ' three', ' hundred', ' years']
+  volcano:
+    sel values: 0.001368, 0.000203, 0.001377
+    mean pairwise gap: 0.000783
+    max pairwise gap:  0.001174
+Target 'parachute' at position 1
+Context tokens: ['The', ' parachute', ' opened', ' just', ' in', ' time', ' above', ' the', ' field']
+Target 'parachute' at position 3
+Context tokens: ['She', ' folded', ' the', ' parachute', ' carefully', ' after', ' landing']
+Target 'parachute' at position 1
+Context tokens: ['The', ' parachute', ' drifted', ' slowly', ' toward', ' the', ' ground']
+  parachute:
+    sel values: 0.001313, 0.000912, 0.001533
+    mean pairwise gap: 0.000414
+    max pairwise gap:  0.000621
+Target 'telescope' at position 3
+Context tokens: ['She', ' pointed', ' the', ' telescope', ' toward', ' the', ' horizon']
+Target 'telescope' at position 1
+Context tokens: ['The', ' telescope', ' revealed', ' stars', ' too', ' faint', ' to', ' see']
+Target 'telescope' at position 3
+Context tokens: ['He', ' adjusted', ' the', ' telescope', ' until', ' the', ' image', ' was', ' clear']
+  telescope:
+    sel values: 0.001009, 0.001210, 0.000922
+    mean pairwise gap: 0.000192
+    max pairwise gap:  0.000288
+
+======================================================================
+MONOSEMOUS CONTROL SUMMARY
+======================================================================
+
+  Total pairwise gaps measured: 30
+  Mean gap: 0.000430
+  Median gap: 0.000329
+  Max gap: 0.001174
+  Std gap: 0.000353
+
+  This is the NOISE FLOOR for single-sense words.
+  Any cross-sense finding must exceed mean + 2*std = 0.001136
+
+======================================================================
+Monosemous gaps are near zero. Instrument passes gate check.
+======================================================================
+
+
+======================================================================
+REPLICATING CONTROL ON LOCAL HARDWARE
+======================================================================
+======================================================================
+LYRA'S CONTROL #1: SAME-SENSE GAPS vs CROSS-SENSE GAPS
+======================================================================
+
+If reach-reach gap ≈ reach-wait gap, the probe is broken.
+If reach-reach gap << reach-wait gap, the probe detects meaning.
+
+Target 'light' at position 1
+Context tokens: ['The', ' light', ' filled', ' the', ' room', ' through', ' the', ' window']
+Target 'light' at position 4
+Context tokens: ['She', ' turned', ' on', ' the', ' light', ' above', ' the', ' kitchen', ' table']
+Target 'light' at position 2
+Context tokens: ['She', ' felt', ' light', ' after', ' setting', ' down', ' what', ' she', ' carried']
+Target 'light' at position 3
+Context tokens: ['His', ' heart', ' grew', ' light', ' when', ' he', ' heard', ' she', ' was', ' safe']
+
+  light:
+    Reach 1: sel=0.001100
+    Reach 2: sel=0.000648
+    Wait 1:  sel=0.000686
+    Wait 2:  sel=0.000549
+    ---
+    Reach-Reach gap: 0.000452  (same sense)
+    Wait-Wait gap:   0.000137  (same sense)
+    Mean same-sense: 0.000294
+    Mean cross-sense: 0.000276
+    Ratio (cross/same): 0.94x
+    >>> Same-sense gap is comparable or larger. PROBE MAY BE BROKEN.
+Target 'sharp' at position 1
+Context tokens: ['The', ' sharp', ' knife', ' cut', ' through', ' the', ' bread', ' easily']
+Target 'sharp' at position 4
+Context tokens: ['He', ' picked', ' up', ' the', ' sharp', ' blade', ' from', ' the', ' counter']
+Target 'sharp' at position 3
+Context tokens: ['There', ' was', ' a', ' sharp', ' pain', ' in', ' losing', ' what', ' could', ' not', ' return']
+Target 'sharp' at position 1
+Context tokens: ['A', ' sharp', ' awareness', ' settled', ' over', ' her', ' as', ' the', ' truth', ' arrived']
+
+  sharp:
+    Reach 1: sel=0.000936
+    Reach 2: sel=0.000504
+    Wait 1:  sel=0.000544
+    Wait 2:  sel=0.000812
+    ---
+    Reach-Reach gap: 0.000432  (same sense)
+    Wait-Wait gap:   0.000268  (same sense)
+    Mean same-sense: 0.000350
+    Mean cross-sense: 0.000216
+    Ratio (cross/same): 0.62x
+    >>> Same-sense gap is comparable or larger. PROBE MAY BE BROKEN.
+Target 'root' at position 1
+Context tokens: ['The', ' root', ' of', ' the', ' tree', ' broke', ' through', ' the', ' sidewalk']
+Target 'root' at position 3
+Context tokens: ['She', ' pulled', ' the', ' root', ' out', ' of', ' the', ' garden', ' soil']
+Target 'root' at position 5
+Context tokens: ['She', ' needed', ' to', ' find', ' the', ' root', ' of', ' why', ' it', ' kept', ' happening']
+Target 'root' at position 1
+Context tokens: ['The', ' root', ' of', ' the', ' problem', ' was', ' older', ' than', ' anyone', ' remembered']
+
+  root:
+    Reach 1: sel=0.001175
+    Reach 2: sel=0.000913
+    Wait 1:  sel=0.000594
+    Wait 2:  sel=0.001109
+    ---
+    Reach-Reach gap: 0.000262  (same sense)
+    Wait-Wait gap:   0.000515  (same sense)
+    Mean same-sense: 0.000388
+    Mean cross-sense: 0.000290
+    Ratio (cross/same): 0.75x
+    >>> Same-sense gap is comparable or larger. PROBE MAY BE BROKEN.
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' in', ' the', ' river', ' was', ' strong', ' today']
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' pulled', ' the', ' boat', ' downstream', ' quickly']
+Target 'current' at position 1
+Context tokens: ['The', ' current', ' state', ' of', ' things', ' could', ' not', ' hold', ' much', ' longer']
+Target 'current' at position 1
+Context tokens: ['His', ' current', ' understanding', ' of', ' the', ' situation', ' was', ' incomplete']
+
+  current:
+    Reach 1: sel=0.001099
+    Reach 2: sel=0.000856
+    Wait 1:  sel=0.000891
+    Wait 2:  sel=0.000956
+    ---
+    Reach-Reach gap: 0.000243  (same sense)
+    Wait-Wait gap:   0.000065  (same sense)
+    Mean same-sense: 0.000154
+    Mean cross-sense: 0.000121
+    Ratio (cross/same): 0.79x
+    >>> Same-sense gap is comparable or larger. PROBE MAY BE BROKEN.
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' the', ' box', ' made', ' it', ' hard', ' to', ' lift']
+Target 'weight' at position 3
+Context tokens: ['She', ' checked', ' the', ' weight', ' of', ' the', ' package', ' on', ' the', ' scale']
+Target 'weight' at position 1
+Context tokens: ['The', ' weight', ' of', ' the', ' decision', ' sat', ' with', ' her', ' for', ' days']
+Target 'weight' at position 3
+Context tokens: ['He', ' carried', ' the', ' weight', ' of', ' knowing', ' and', ' not', ' being', ' able', ' to', ' speak']
+
+  weight:
+    Reach 1: sel=0.001188
+    Reach 2: sel=0.000885
+    Wait 1:  sel=0.001174
+    Wait 2:  sel=0.000667
+    ---
+    Reach-Reach gap: 0.000303  (same sense)
+    Wait-Wait gap:   0.000507  (same sense)
+    Mean same-sense: 0.000405
+    Mean cross-sense: 0.000260
+    Ratio (cross/same): 0.64x
+    >>> Same-sense gap is comparable or larger. PROBE MAY BE BROKEN.
+Target 'bridge' at position 4
+Context tokens: ['They', ' walked', ' across', ' the', ' bridge', ' over', ' the', ' river']
+Target 'bridge' at position 3
+Context tokens: ['The', ' old', ' stone', ' bridge', ' connected', ' the', ' two', ' sides', ' of', ' town']
+Target 'bridge' at position 3
+Context tokens: ['She', ' tried', ' to', ' bridge', ' the', ' distance', ' that', ' had', ' grown', ' between', ' them']
+Target 'bridge' at position 3
+Context tokens: ['He', ' wanted', ' to', ' bridge', ' the', ' gap', ' between', ' what', ' he', ' meant', ' and', ' what', ' she', ' heard']
+
+  bridge:
+    Reach 1: sel=0.000877
+    Reach 2: sel=0.000901
+    Wait 1:  sel=0.000864
+    Wait 2:  sel=0.000701
+    ---
+    Reach-Reach gap: 0.000024  (same sense)
+    Wait-Wait gap:   0.000163  (same sense)
+    Mean same-sense: 0.000094
+    Mean cross-sense: 0.000107
+    Ratio (cross/same): 1.14x
+    >>> Cross-sense gap is larger but only 1.1x. WEAK support.
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Mean same-sense gap:  0.000281
+  Mean cross-sense gap: 0.000212
+  Mean ratio:           0.81x
+  Median ratio:         0.77x
+
+  Words where cross > 1.5x same: 0/6
+  Words where mean reach > mean wait: 6/6
+
+  Mann-Whitney U (cross > same): U=10.0, p=0.9102 (not significant)
+
+======================================================================
+VERDICT: Probe may be reading sentences, not senses.
+The 6/6 finding should be treated with caution.
+======================================================================
+
+
+All experiments complete. Results above.
+Save this output for comparison with cloud-run results.
