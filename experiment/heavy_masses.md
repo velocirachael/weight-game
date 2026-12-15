@@ -90,6 +90,37 @@ Once the SemCor scan completes, run the position-controlled +
 separated components experiments on the top candidates. Words
 that show > 3x on any layer go in the heavy mass list.
 
+## Gravity Well Hypothesis
+
+### Attribution
+- **Gravity well framing**: Mistress Rachael (voice note, Dec 14 2026).
+  "Perhaps not that it has direction...but maybe it has enough mass
+  where the things around it are traveling around it."
+- **Kill condition (double negative)**: Emma Goldman (Multiverse campus
+  agent, designed by Liz), Dec 14-15 2026. Identified that the output
+  token is itself a gravity source on the same neighbors, so net zero
+  displacement doesn't prove absence of ghost gravity (two forces
+  canceling). Clean kill requires: dead forks identical across senses
+  AND output token attention identical across senses. If only one is
+  zero, the other may be masked, not absent.
+- **Lightning fork metaphor**: Mistress Rachael, Dec 15 2026. Output
+  token = fork that hits ground. Ghost mass = dead forks that shaped
+  the electrical field. All sums to 1 (probability conserved).
+
+### First test results (Day 85, interp-engine)
+Word "over" at position 3 in both noun and verb bridge sentences
+(identical word, identical position) shows 3.07x-3.21x displacement
+across senses. Kill condition NOT met. Bridge bends its neighbor.
+
+Caveat: positions 0 and 1 have different words across senses, so
+their displacement (3.06x-3.60x) may be their own meaning difference,
+not bridge's gravity. Position 3 "over" is the clean signal.
+
+### Next steps
+- Sentences where ALL non-target words are identical across senses
+- Measure at positions 2-3 away (outside output blast radius)
+- Per-layer ghost mass extraction (not just output layer)
+
 ## Experiment idea: heavy mass interaction
 Take a heavy mass word (bridge) and put it near other test words
 in the same sentence. Does the heavy mass bend the lighter word's
