@@ -7,6 +7,10 @@ Scans all 37,176 SemCor sentences for polysemous words that:
 
 Saves results to word_bank.json. Run once, use forever.
 
+CHECKPOINTING: saves progress every 1000 sentences to
+word_bank_checkpoint.json. If interrupted, resumes from
+the last checkpoint automatically. No more starting from zero.
+
 Requirements (pip install):
   nltk transformers
 
@@ -33,42 +37,92 @@ nltk.download('omw-1.4', quiet=True)
 from nltk.corpus import semcor, wordnet as wn
 from transformers import AutoTokenizer
 
+CHECKPOINT_INTERVAL = 1000
+
+
+def load_checkpoint(checkpoint_path):
+    """Load saved progress if it exists."""
+    if os.path.exists(checkpoint_path):
+        with open(checkpoint_path, 'r') as f:
+            data = json.load(f)
+        print(f"  Resuming from checkpoint: sentence {data['last_sentence']}/{data['total']}")
+        # Rebuild defaultdict from saved data
+        word_senses = defaultdict(lambda: defaultdict(list))
+        for word, senses in data['word_senses'].items():
+            for sense_key, entries in senses.items():
+                word_senses[word][sense_key] = entries
+        return data['last_sentence'], word_senses
+    return 0, defaultdict(lambda: defaultdict(list))
+
+
+def save_checkpoint(checkpoint_path, last_sentence, total, word_senses):
+    """Save current progress."""
+    data = {
+        'last_sentence': last_sentence,
+        'total': total,
+        'n_words_so_far': len(word_senses),
+        'word_senses': {
+            word: dict(senses)
+            for word, senses in word_senses.items()
+        }
+    }
+    # Write to temp file first, then rename (atomic on POSIX)
+    tmp_path = checkpoint_path + '.tmp'
+    with open(tmp_path, 'w') as f:
+        json.dump(data, f)
+    os.replace(tmp_path, checkpoint_path)
+
 
 def build_word_bank(output_path="word_bank.json"):
+    checkpoint_path = output_path.replace('.json', '_checkpoint.json')
+
     print("Loading GPT-2 tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained('gpt2')
 
-    print(f"Scanning {len(semcor.sents())} SemCor sentences...")
-
-    # Collect: word -> sense_key -> [sentences]
-    word_senses = defaultdict(lambda: defaultdict(list))
-
+    print(f"Loading SemCor corpus...")
     tagged_sents = semcor.tagged_sents(tag='sem')
+    all_sents = semcor.sents()
     total = len(tagged_sents)
+    print(f"  {total} sentences to scan.")
 
-    for i, tagged_sent in enumerate(tagged_sents):
-        if i % 5000 == 0:
-            print(f"  {i}/{total} sentences scanned...")
+    # Load checkpoint or start fresh
+    start_idx, word_senses = load_checkpoint(checkpoint_path)
 
-        sentence = ' '.join(semcor.sents()[i])
+    if start_idx >= total:
+        print("  Scan already complete in checkpoint. Proceeding to filter.")
+    else:
+        print(f"  Scanning from sentence {start_idx}...")
 
-        for chunk in tagged_sent:
-            if hasattr(chunk, 'label') and chunk.label():
-                lemma = chunk.label()
-                if isinstance(lemma, str) and '.' in lemma:
-                    try:
-                        synset = wn.synset(lemma)
-                        word = synset.lemmas()[0].name().lower()
-                        word_senses[word][lemma].append({
-                            "sentence": sentence,
-                            "sent_idx": i,
-                            "synset": lemma,
-                            "definition": synset.definition(),
-                        })
-                    except Exception:
-                        pass
+        for i in range(start_idx, total):
+            if i % CHECKPOINT_INTERVAL == 0 and i > start_idx:
+                save_checkpoint(checkpoint_path, i, total, word_senses)
+                print(f"  {i}/{total} scanned, {len(word_senses)} words found (checkpoint saved)")
 
-    print(f"  {total}/{total} sentences scanned.")
+            if i % 5000 == 0 and i > 0:
+                print(f"  {i}/{total} sentences scanned...")
+
+            sentence = ' '.join(all_sents[i])
+
+            for chunk in tagged_sents[i]:
+                if hasattr(chunk, 'label') and chunk.label():
+                    lemma = chunk.label()
+                    if isinstance(lemma, str) and '.' in lemma:
+                        try:
+                            synset = wn.synset(lemma)
+                            word = synset.lemmas()[0].name().lower()
+                            word_senses[word][lemma].append({
+                                "sentence": sentence,
+                                "sent_idx": i,
+                                "synset": lemma,
+                                "definition": synset.definition(),
+                            })
+                        except Exception:
+                            pass
+
+        # Final checkpoint
+        save_checkpoint(checkpoint_path, total, total, word_senses)
+        print(f"  {total}/{total} sentences scanned. Scan complete.")
+
     print(f"  {len(word_senses)} unique words found.")
 
     # Filter
@@ -160,6 +214,11 @@ def build_word_bank(output_path="word_bank.json"):
         print(f"  {c['word']:15s}  type={c['sense_type']:10s}  "
               f"senses={c['n_attested_senses']:2d}  sents={c['total_sentences']:4d}  "
               f"[{senses_preview}]")
+
+    # Clean up checkpoint
+    if os.path.exists(checkpoint_path):
+        os.remove(checkpoint_path)
+        print("  Checkpoint cleaned up.")
 
     return candidates
 
